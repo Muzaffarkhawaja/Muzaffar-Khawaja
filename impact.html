@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact - Muzaffar Ahmed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            padding: 10rem 5% 5rem;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #8b95c9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .impact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .impact-card:hover::before {
+            left: 100%;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.3);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .impact-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .impact-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+
+        .impact-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b8c1ec;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #00d4ff;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8b95c9;
+        }
+
+        .project-showcase {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 4rem;
+            margin: 5rem 0;
+        }
+
+        .project-showcase h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #0f0c29;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .project-card p {
+            color: #b8c1ec;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .project-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .project-features li {
+            padding: 0.8rem 0;
+            color: #8b95c9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-features li::before {
+            content: '✓ ';
+            color: #00d4ff;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .testimonial-section {
+            margin: 5rem 0;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(102, 126, 234, 0.1));
+            border-left: 4px solid #00d4ff;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #fff;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-size: 1.1rem;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            font-size: 0.95rem;
+            color: #8b95c9;
+        }
+
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            background: rgba(15, 12, 41, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 5rem;
+        }
+
+        footer p {
+            color: #8b95c9;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .impact-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="impact.html">Impact</a></li>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-section">
+        <h1 class="page-title">Transformative Impact</h1>
+        <p class="page-subtitle">Creating lasting change through innovative programs, compassionate care, and sustainable development in conflict-affected regions</p>
+    </section>
+
+    <section class="content-section">
+        <div class="impact-grid">
+            <div class="impact-card">
+                <span class="impact-icon">👴👵</span>
+                <h3>Elderly Care Excellence</h3>
+                <p>
+                    Operating two state-of-the-art senior citizen homes providing dignified residential care, 
+                    nutritious meals, comprehensive medical support, and emotional companionship to vulnerable 
+                    elderly citizens who lack adequate family support.
+                </p>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Elderly Served</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50</span>
+                        <span class="stat-label">Beds Each</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">🕊️</span>
+                <h3>Peace Building</h3>
+                <p>
+                    As Global Peace Ambassador, organizing interfaith dialogues, promoting conflict resolution 
+                    skills, and creating networks of youth committed to peace in one of the world's most 
+                    sensitive conflict zones.
+                </p>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Peace Events</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Youth Engaged</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">💼</span>
+                <h3>Youth Employment</h3>
+                <p>
+                    Creating dignified employment opportunities for local youth through social welfare projects, 
+                    providing on-the-job training in healthcare support, facility management, and organizational 
+                    administration.
+                </p>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">75+</span>
+                        <span class="stat-label">Jobs Created</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Districts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">🌟</span>
+                <h3>Community Empowerment</h3>
+                <p>
+                    Mobilizing volunteer networks, organizing community service activities, and creating 
+                    platforms for marginalized voices, particularly from the Pahari ST community in border areas.
+                </p>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Volunteers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Villages</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">🎓</span>
+                <h3>Educational Inspiration</h3>
+                <p>
+                    Serving as a role model for thousands of youth from marginalized communities, demonstrating 
+                    that education and ethical work create pathways to recognition and meaningful contribution.
+                </p>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2000+</span>
+                        <span class="stat-label">Youth Inspired</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Institutions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">💰</span>
+                <h3>Resource Mobilization</h3>
+                <p>
+                    Successfully implementing multi-crore government projects with exemplary financial accountability, 
+                    bringing substantial central government resources to Jammu and Kashmir's development.
+                </p>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">₹10Cr+</span>
+                        <span class="stat-label">Projects Value</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Accountability</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-showcase">
+            <h2>Flagship Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <span class="project-tag">OPERATIONAL</span>
+                    <h3>Golden Dawn Senior Citizens Home</h3>
+                    <p>
+                        A 50-bedded state-of-the-art facility in Rajouri providing comprehensive residential care 
+                        under the Atal Vayo Abhudaya Yojana scheme of the Ministry of Social Justice and Empowerment.
+                    </p>
+                    <ul class="project-features">
+                        <li>24/7 medical supervision and healthcare support</li>
+                        <li>Nutritious meals tailored to elderly dietary needs</li>
+                        <li>Recreational activities and social engagement programs</li>
+                        <li>Clean, well-maintained infrastructure</li>
+                        <li>Trained and compassionate caregiving staff</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">OPERATIONAL</span>
+                    <h3>Aashiyana Senior Citizens Home</h3>
+                    <p>
+                        A 50-bedded facility in Reasi district serving vulnerable elderly citizens with dignity, 
+                        respect, and comprehensive care services.
+                    </p>
+                    <ul class="project-features">
+                        <li>Dignified residential accommodation</li>
+                        <li>Regular health monitoring and medical care</li>
+                        <li>Emotional companionship and support</li>
+                        <li>Community integration activities</li>
+                        <li>Family counseling and engagement</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">UPCOMING</span>
+                    <h3>Project Garima Greh (SMILE Scheme)</h3>
+                    <p>
+                        Selected as sole implementing partner in J&K for disability welfare facility under the 
+                        SMILE scheme - representing the highest level of governmental trust.
+                    </p>
+                    <ul class="project-features">
+                        <li>Comprehensive disability welfare services</li>
+                        <li>Skill development and rehabilitation programs</li>
+                        <li>Community integration initiatives</li>
+                        <li>Rights-based approach to care</li>
+                        <li>Sustainable livelihood support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-section">
+            <h2 style="font-size: 3rem; text-align: center; margin-bottom: 3rem; color: #00d4ff;">Voices of Impact</h2>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "The care and dignity my mother receives at Golden Dawn has transformed our lives. 
+                    We were struggling to provide adequate care at home, and this facility has given us 
+                    peace of mind knowing she's safe, happy, and well cared for."
+                </p>
+                <p class="testimonial-author">— Family Member, Rajouri</p>
+                <p class="testimonial-role">Beneficiary's Daughter</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Muzaffar Ahmed's work represents the best of what NGO-government partnerships can achieve. 
+                    His organization sets the standard for transparency, quality implementation, and genuine 
+                    commitment to beneficiary welfare."
+                </p>
+                <p class="testimonial-author">— District Administrative Official</p>
+                <p class="testimonial-role">Rajouri District</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "As a young person from a marginalized community, seeing Muzaffar's success has completely 
+                    changed what I believe is possible for my own future. He shows us that we can achieve 
+                    recognition through constructive contribution."
+                </p>
+                <p class="testimonial-author">— Youth Volunteer</p>
+                <p class="testimonial-role">Poonch District</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Muzaffar Ahmed. All rights reserved.</p>
+        <p>Email: muzaffar.india786@gmail.com | Phone: +91 9622730630</p>
+    </footer>
+</body>
+</html>

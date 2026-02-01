@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awards & Recognition - Muzaffar Ahmed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            padding: 10rem 5% 5rem;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #8b95c9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .featured-award {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 4rem;
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-award::before {
+            content: '🏆';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 15rem;
+            opacity: 0.05;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #0f0c29;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .featured-award h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .featured-award p {
+            font-size: 1.3rem;
+            color: #b8c1ec;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .awards-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .awards-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #00d4ff, #667eea);
+            transform: translateX(-50%);
+        }
+
+        .award-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .award-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .award-year {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #00d4ff;
+        }
+
+        .award-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .award-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #00d4ff;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .award-item:nth-child(odd) .award-content::before {
+            right: -60px;
+        }
+
+        .award-item:nth-child(even) .award-content::before {
+            left: -60px;
+        }
+
+        .award-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .award-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .award-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+
+        .award-org {
+            font-size: 1.1rem;
+            color: #8b95c9;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .award-content p {
+            color: #b8c1ec;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .recognition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 5rem 0;
+        }
+
+        .recognition-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .recognition-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .recognition-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .recognition-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .recognition-card p {
+            color: #8b95c9;
+            line-height: 1.6;
+        }
+
+        .stats-banner {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(102, 126, 234, 0.1));
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 5rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            font-size: 3rem;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #b8c1ec;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            background: rgba(15, 12, 41, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 5rem;
+        }
+
+        footer p {
+            color: #8b95c9;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .awards-timeline::before {
+                left: 30px;
+            }
+
+            .award-item,
+            .award-item:nth-child(odd) {
+                flex-direction: column;
+                padding-left: 60px;
+            }
+
+            .award-content::before {
+                left: -60px !important;
+            }
+
+            .award-year {
+                justify-content: flex-start;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="impact.html">Impact</a></li>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-section">
+        <h1 class="page-title">Awards & Recognition</h1>
+        <p class="page-subtitle">Celebrating excellence in social transformation, peace-building, and youth empowerment on national and international stages</p>
+    </section>
+
+    <section class="content-section">
+        <div class="featured-award">
+            <span class="featured-badge">🕊️ HIGHEST HONOR</span>
+            <h2>Nobel Peace Prize Nominee 2026</h2>
+            <p>
+                Nominated for the world's most prestigious peace award in recognition of transformative work 
+                in conflict resolution, youth empowerment, and social justice in one of the world's most 
+                sensitive regions. This nomination acknowledges years of dedication to building sustainable 
+                peace through community service, interfaith dialogue, and creating dignified pathways for 
+                marginalized populations.
+            </p>
+        </div>
+
+        <h2 style="font-size: 3rem; text-align: center; margin: 4rem 0 3rem; color: #00d4ff;">Timeline of Excellence</h2>
+
+        <div class="awards-timeline">
+            <div class="award-item">
+                <div class="award-year">2026</div>
+                <div class="award-content">
+                    <span class="award-icon">🏆</span>
+                    <h3>Nobel Peace Prize Nominee</h3>
+                    <p class="award-org">Norwegian Nobel Committee</p>
+                    <p>
+                        Nominated for pioneering work in peace-building, youth empowerment, and social welfare 
+                        in conflict-affected regions, demonstrating that sustainable peace requires addressing 
+                        root causes of alienation through dignity, opportunity, and justice.
+                    </p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-year">2020</div>
+                <div class="award-content">
+                    <span class="award-icon">🌟</span>
+                    <h3>Mahatma Gandhi Excellence Award</h3>
+                    <p class="award-org">National Recognition</p>
+                    <p>
+                        Honored for embodying Gandhian principles of non-violence, grassroots empowerment, 
+                        and selfless service. This award recognizes the application of Mahatma Gandhi's philosophy 
+                        to contemporary challenges of conflict resolution and social development.
+                    </p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-year">2019</div>
+                <div class="award-content">
+                    <span class="award-icon">🎖️</span>
+                    <h3>National Youth Icon Award</h3>
+                    <p class="award-org">International Youth Committee, World Youth Summit, New Delhi</p>
+                    <p>
+                        Recognized as one of India's most outstanding youth leaders for innovation in social 
+                        interventions, leadership excellence, and commitment to community transformation. 
+                        Selected from hundreds of nominees across the country.
+                    </p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-year">2019</div>
+                <div class="award-content">
+                    <span class="award-icon">🌏</span>
+                    <h3>South Asian Youth Development Award</h3>
+                    <p class="award-org">International Youth Development Council, Kathmandu Summit</p>
+                    <p>
+                        Regional recognition placing him among the most accomplished youth leaders from SAARC 
+                        countries. This international honor enhanced Jammu and Kashmir's diplomatic soft power 
+                        and showcased the region's developmental leadership.
+                    </p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-year">2018</div>
+                <div class="award-content">
+                    <span class="award-icon">🕊️</span>
+                    <h3>Global Peace Ambassador - India</h3>
+                    <p class="award-org">Global Peace Chain</p>
+                    <p>
+                        Appointed as India's representative for global peace initiatives, organizing interfaith 
+                        dialogues, promoting conflict resolution, and engaging youth in peace-building activities 
+                        in sensitive conflict zones.
+                    </p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-year">Ongoing</div>
+                <div class="award-content">
+                    <span class="award-icon">⭐</span>
+                    <h3>Youth Icon of Pir Panjal</h3>
+                    <p class="award-org">Regional Recognition, Jammu & Kashmir</p>
+                    <p>
+                        Recognized as a pioneering leader from the Pir Panjal region for outstanding social work, 
+                        youth development, and community service, particularly benefiting conflict-affected 
+                        children and marginalized populations.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="font-size: 3rem; text-align: center; margin: 5rem 0 3rem; color: #00d4ff;">Additional Recognition</h2>
+
+        <div class="recognition-grid">
+            <div class="recognition-card">
+                <span class="recognition-icon">🎓</span>
+                <h3>Fellowship Holder</h3>
+                <p>
+                    Ministry of Youth Affairs & Sports Fellowship for Master's degree at Rajiv Gandhi National 
+                    Institute of Youth Development, Chennai - recognizing exceptional leadership potential
+                </p>
+            </div>
+
+            <div class="recognition-card">
+                <span class="recognition-icon">🔬</span>
+                <h3>Research Fellow</h3>
+                <p>
+                    Selected by Tata Institute of Social Sciences, Mumbai for contributing to nationally significant 
+                    Devolution Index Survey 2015
+                </p>
+            </div>
+
+            <div class="recognition-card">
+                <span class="recognition-icon">🏛️</span>
+                <h3>Government Trust</h3>
+                <p>
+                    Sole NGO recommended by J&K Government for implementing SMILE scheme - the highest level 
+                    of institutional credibility and governmental confidence
+                </p>
+            </div>
+
+            <div class="recognition-card">
+                <span class="recognition-icon">🌐</span>
+                <h3>International Exposure</h3>
+                <p>
+                    Represented Jammu & Kashmir at Youth Parliament 2018 (Chennai), National Student Parliament 
+                    2019 (Kerala), and multiple international conferences
+                </p>
+            </div>
+
+            <div class="recognition-card">
+                <span class="recognition-icon">🤝</span>
+                <h3>Cultural Ambassador</h3>
+                <p>
+                    Participated in India-Korea Cultural Exchange Program 2019, promoting cross-cultural 
+                    understanding and international cooperation
+                </p>
+            </div>
+
+            <div class="recognition-card">
+                <span class="recognition-icon">📚</span>
+                <h3>Academic Excellence</h3>
+                <p>
+                    Master's degree with 70%+ marks in Local Governance and Development from premier national 
+                    institute, combining theoretical knowledge with practical expertise
+                </p>
+            </div>
+        </div>
+
+        <div class="stats-banner">
+            <div class="stat-box">
+                <h4>6+</h4>
+                <p>Major Awards</p>
+            </div>
+            <div class="stat-box">
+                <h4>10+</h4>
+                <p>National Events</p>
+            </div>
+            <div class="stat-box">
+                <h4>5+</h4>
+                <p>International Forums</p>
+            </div>
+            <div class="stat-box">
+                <h4>100%</h4>
+                <p>Merit-Based</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Muzaffar Ahmed. All rights reserved.</p>
+        <p>Email: muzaffar.india786@gmail.com | Phone: +91 9622730630</p>
+    </footer>
+</body>
+</html>

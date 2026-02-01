@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media & Gallery - Muzaffar Ahmed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            padding: 10rem 5% 5rem;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #8b95c9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 4rem 0 2rem;
+            color: #00d4ff;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .media-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .media-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .media-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .media-content {
+            padding: 2rem;
+        }
+
+        .media-date {
+            font-size: 0.9rem;
+            color: #00d4ff;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .media-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .media-card p {
+            color: #8b95c9;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .gallery-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-caption {
+            color: #b8c1ec;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .press-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(102, 126, 234, 0.05));
+            border-radius: 25px;
+            padding: 4rem;
+            margin: 5rem 0;
+        }
+
+        .press-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .press-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .press-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .press-icon {
+            font-size: 3rem;
+            min-width: 60px;
+        }
+
+        .press-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #00d4ff;
+        }
+
+        .press-content p {
+            color: #8b95c9;
+            line-height: 1.6;
+        }
+
+        .video-section {
+            margin: 5rem 0;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            max-width: 900px;
+            margin: 2rem auto;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .video-placeholder-icon {
+            font-size: 6rem;
+        }
+
+        .video-placeholder-text {
+            font-size: 1.3rem;
+            color: #8b95c9;
+        }
+
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            background: rgba(15, 12, 41, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 5rem;
+        }
+
+        footer p {
+            color: #8b95c9;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .media-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .press-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="impact.html">Impact</a></li>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-section">
+        <h1 class="page-title">Media & Gallery</h1>
+        <p class="page-subtitle">Documenting the journey of transformation through words, images, and stories</p>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-header">Recent Media Coverage</h2>
+        
+        <div class="media-grid">
+            <div class="media-card">
+                <div class="media-image">📰</div>
+                <div class="media-content">
+                    <p class="media-date">January 2026</p>
+                    <h3>Nobel Peace Prize Nomination Announced</h3>
+                    <p>
+                        Major national and international media outlets cover the historic nomination of a young 
+                        social entrepreneur from Kashmir for the world's most prestigious peace award.
+                    </p>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <div class="media-image">🏛️</div>
+                <div class="media-content">
+                    <p class="media-date">December 2025</p>
+                    <h3>State Award Nomination Coverage</h3>
+                    <p>
+                        Regional newspapers highlight the nomination for J&K's State Level Award for Social 
+                        Reforms and Empowerment, celebrating homegrown leadership.
+                    </p>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <div class="media-image">🏥</div>
+                <div class="media-content">
+                    <p class="media-date">November 2025</p>
+                    <h3>SMILE Scheme Partner Selection</h3>
+                    <p>
+                        Government press releases and media coverage of the selection as sole implementing 
+                        partner for Project Garima Greh under the prestigious SMILE scheme.
+                    </p>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <div class="media-image">👴</div>
+                <div class="media-content">
+                    <p class="media-date">2023-2024</p>
+                    <h3>Senior Citizens Home Inaugurations</h3>
+                    <p>
+                        Extensive coverage of Golden Dawn and Aashiyana facilities, highlighting quality care 
+                        and impact on vulnerable elderly citizens in Rajouri and Reasi districts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <div class="media-image">🏆</div>
+                <div class="media-content">
+                    <p class="media-date">2019-2020</p>
+                    <h3>National Award Ceremonies</h3>
+                    <p>
+                        Media coverage of National Youth Icon Award, South Asian Youth Development Award, 
+                        and Mahatma Gandhi Excellence Award ceremonies.
+                    </p>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <div class="media-image">🕊️</div>
+                <div class="media-content">
+                    <p class="media-date">Ongoing</p>
+                    <h3>Peace Building Initiatives</h3>
+                    <p>
+                        Regular coverage of interfaith dialogues, youth engagement programs, and community 
+                        peace-building activities across conflict-affected regions.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-header">Photo Gallery</h2>
+        <p style="text-align: center; color: #8b95c9; margin-bottom: 2rem;">
+            Capturing moments of impact, recognition, and community transformation
+        </p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <span class="gallery-icon">🎤</span>
+                <p class="gallery-caption">Award Ceremonies</p>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-icon">🏛️</span>
+                <p class="gallery-caption">Government Meetings</p>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-icon">👥</span>
+                <p class="gallery-caption">Community Events</p>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-icon">🏥</span>
+                <p class="gallery-caption">Facility Visits</p>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-icon">🎓</span>
+                <p class="gallery-caption">Youth Programs</p>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-icon">🌏</span>
+                <p class="gallery-caption">International Forums</p>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-icon">🤝</span>
+                <p class="gallery-caption">Peace Dialogues</p>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-icon">📚</span>
+                <p class="gallery-caption">Academic Events</p>
+            </div>
+        </div>
+
+        <div class="press-section">
+            <h2 class="section-header" style="margin-top: 0;">Press Highlights</h2>
+            <div class="press-list">
+                <div class="press-item">
+                    <span class="press-icon">📰</span>
+                    <div class="press-content">
+                        <h4>From Sangla to Global Recognition</h4>
+                        <p>
+                            Feature articles highlighting the inspiring journey from a remote border village 
+                            to international acclaim, symbolizing hope for marginalized communities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="press-item">
+                    <span class="press-icon">🏥</span>
+                    <div class="press-content">
+                        <h4>Transforming Elderly Care in J&K</h4>
+                        <p>
+                            In-depth coverage of innovative senior citizen homes setting new standards for 
+                            dignified care and professional social welfare service delivery.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="press-item">
+                    <span class="press-icon">🕊️</span>
+                    <div class="press-content">
+                        <h4>Building Bridges in Conflict Zones</h4>
+                        <p>
+                            Stories of peace-building work, interfaith dialogues, and youth engagement creating 
+                            pathways to sustainable peace in sensitive regions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="press-item">
+                    <span class="press-icon">🎯</span>
+                    <div class="press-content">
+                        <h4>Pahari Community's Rising Star</h4>
+                        <p>
+                            Coverage highlighting representation and achievement from newly recognized Scheduled 
+                            Tribe communities, inspiring thousands of youth.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="press-item">
+                    <span class="press-icon">🌟</span>
+                    <div class="press-content">
+                        <h4>Government-NGO Partnership Excellence</h4>
+                        <p>
+                            Analysis of successful collaboration models demonstrating transparency, accountability, 
+                            and genuine commitment to developmental outcomes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <h2 class="section-header">Video Content</h2>
+            <div class="video-placeholder">
+                <span class="video-placeholder-icon">▶️</span>
+                <p class="video-placeholder-text">Documentary & Interview Videos</p>
+            </div>
+            <p style="text-align: center; color: #8b95c9; margin-top: 2rem;">
+                Featuring award ceremonies, facility tours, beneficiary testimonials, and peace-building initiatives
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Muzaffar Ahmed. All rights reserved.</p>
+        <p>Email: muzaffar.india786@gmail.com | Phone: +91 9622730630</p>
+    </footer>
+</body>
+</html>

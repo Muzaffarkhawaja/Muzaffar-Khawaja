@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Muzaffar Ahmed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            padding: 10rem 5% 5rem;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #8b95c9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.3);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .contact-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .contact-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+
+        .contact-card p {
+            font-size: 1.2rem;
+            color: #b8c1ec;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card a {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #0f0c29;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .contact-card a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .organization-info {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 4rem;
+            margin: 5rem 0;
+            text-align: center;
+        }
+
+        .organization-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #00d4ff;
+        }
+
+        .organization-info p {
+            font-size: 1.2rem;
+            color: #b8c1ec;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .address-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .address-card h3 {
+            font-size: 1.5rem;
+            color: #00d4ff;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .address-card p {
+            font-size: 1.1rem;
+            color: #8b95c9;
+            line-height: 1.8;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(102, 126, 234, 0.1));
+            border-radius: 25px;
+            padding: 4rem;
+            text-align: center;
+            margin: 5rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: #b8c1ec;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #0f0c29;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #00d4ff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .social-section {
+            margin: 5rem 0;
+            text-align: center;
+        }
+
+        .social-section h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #00d4ff;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+        }
+
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            background: rgba(15, 12, 41, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 5rem;
+        }
+
+        footer p {
+            color: #8b95c9;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="impact.html">Impact</a></li>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-section">
+        <h1 class="page-title">Get In Touch</h1>
+        <p class="page-subtitle">Connect with us to collaborate, support our mission, or learn more about our transformative work</p>
+    </section>
+
+    <section class="content-section">
+        <div class="contact-grid">
+            <div class="contact-card">
+                <span class="contact-icon">📧</span>
+                <h3>Email</h3>
+                <p>For inquiries, partnerships, and general communication</p>
+                <a href="mailto:muzaffar.india786@gmail.com">muzaffar.india786@gmail.com</a>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">📱</span>
+                <h3>Phone</h3>
+                <p>Direct line for urgent matters and immediate assistance</p>
+                <a href="tel:+919622730630">+91 9622730630</a>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">📍</span>
+                <h3>Location</h3>
+                <p>Headquartered in the Pir Panjal region of Jammu & Kashmir</p>
+                <a href="#address">View Address</a>
+            </div>
+        </div>
+
+        <div class="organization-info">
+            <h2>Public Peace and Development Foundation</h2>
+            <p>
+                A professionally managed non-profit organization dedicated to social welfare, peace-building, 
+                and community empowerment. Registered with Societies Registration Act, NITI Aayog, Income Tax 
+                Department, and CSR-1 Ministry of Corporate Affairs. Recognized for transparent operations, 
+                quality implementation, and genuine commitment to beneficiary welfare.
+            </p>
+            
+            <div class="address-card" id="address">
+                <h3><span>🏢</span> Registered Office</h3>
+                <p>
+                    <strong>Mr. Muzaffar Ahmed</strong><br>
+                    Founder & Chief Functionary<br>
+                    Ward No 03, Sangla<br>
+                    Tehsil Surankote, District Poonch<br>
+                    Jammu and Kashmir - 185121<br>
+                    India
+                </p>
+            </div>
+
+            <div class="address-card">
+                <h3><span>🏥</span> Project Locations</h3>
+                <p>
+                    <strong>Golden Dawn Senior Citizens Home</strong> - Rajouri District<br>
+                    <strong>Aashiyana Senior Citizens Home</strong> - Reasi District<br>
+                    <strong>Upcoming: Project Garima Greh</strong> - SMILE Scheme Implementation
+                </p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Join Our Mission</h2>
+            <p>
+                Whether you're interested in volunteering, partnering with us, supporting our projects, 
+                or learning more about our work, we welcome your engagement. Together, we can create 
+                lasting positive change in communities that need it most.
+            </p>
+            <div class="cta-buttons">
+                <a href="mailto:muzaffar.india786@gmail.com?subject=Partnership Inquiry" class="btn btn-primary">
+                    Partner With Us
+                </a>
+                <a href="mailto:muzaffar.india786@gmail.com?subject=Volunteer Interest" class="btn btn-secondary">
+                    Become a Volunteer
+                </a>
+            </div>
+        </div>
+
+        <div class="social-section">
+            <h3>Connect on Social Media</h3>
+            <div class="social-links">
+                <a href="mailto:muzaffar.india786@gmail.com" class="social-link" title="Email">✉️</a>
+                <a href="tel:+919622730630" class="social-link" title="Phone">📞</a>
+                <a href="#" class="social-link" title="LinkedIn">💼</a>
+                <a href="#" class="social-link" title="Twitter">🐦</a>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(102, 126, 234, 0.05)); 
+                    border-left: 4px solid #00d4ff; padding: 2.5rem; border-radius: 15px; margin: 4rem 0;">
+            <h3 style="font-size: 1.8rem; color: #00d4ff; margin-bottom: 1rem;">Areas of Collaboration</h3>
+            <p style="color: #b8c1ec; line-height: 1.8; font-size: 1.1rem;">
+                <strong>For Government Agencies:</strong> Project implementation, policy consultation, community mobilization<br><br>
+                <strong>For Corporate Partners:</strong> CSR initiatives, employee engagement, social impact programs<br><br>
+                <strong>For NGOs & Institutions:</strong> Knowledge sharing, joint programs, capacity building<br><br>
+                <strong>For Donors & Supporters:</strong> Transparent fund utilization, impact reporting, facility visits<br><br>
+                <strong>For Media:</strong> Interviews, facility tours, success stories, impact documentation<br><br>
+                <strong>For Researchers:</strong> Data access, case studies, field research opportunities
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Muzaffar Ahmed. All rights reserved.</p>
+        <p>Public Peace and Development Foundation</p>
+        <p>Registered NGO | NITI Aayog Approved | CSR-1 Certified</p>
+        <p style="margin-top: 1.5rem;">
+            <strong>Email:</strong> muzaffar.india786@gmail.com | 
+            <strong>Phone:</strong> +91 9622730630
+        </p>
+    </footer>
+</body>
+</html>
